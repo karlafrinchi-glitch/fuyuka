@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide offert · Le visage dégonflé en 5 minutes · Fuyuka</title>
+<meta name="description" content="Le rituel japonais du matin pour dégonfler le visage en 5 minutes. 6 gestes illustrés, expliqués par la science. Guide PDF offert.">
+<meta property="og:title" content="Le visage dégonflé en 5 minutes · guide offert">
+<meta property="og:description" content="Le rituel japonais du matin, 6 gestes illustrés, expliqués par la science.">
+<meta property="og:image" content="/tunnel/img/guide-cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/tunnel/tunnel.css?v=1">
+<script src="/tunnel/config.js?v=1"></script>
+</head>
+<body>
+<header><div class="wrap"><img class="branch" src="/tunnel/img/sakura-branche.png" alt=""><img class="logo" src="/tunnel/img/logo-principal.png" alt="Fuyuka"></div></header>
+<main class="wrap">
+  <section style="padding-top:6px">
+    <div class="k">Guide offert · PDF de 8 pages</div>
+    <h1>Le visage dégonflé en 5 minutes</h1>
+    <p class="lead">Paupières lourdes, joues bouffies au réveil ? Le rituel japonais du matin, en 6 gestes illustrés, et ce que la science en dit vraiment.</p>
+    <div class="mock"><img src="/tunnel/img/guide-cover.jpg" alt="Couverture du guide"><img src="/tunnel/img/guide-page.jpg" alt="Une page du guide : les gestes illustrés"></div>
+    <div class="card" id="box">
+      <div class="form">
+        <h3>Recevez le guide</h3>
+        <p class="small" style="margin:0 0 14px">Gratuit. Vous recevez aussi quelques emails avec des rituels et des conseils. Désinscription en un clic.</p>
+        <form id="f">
+          <label for="fn">Votre prénom</label><input id="fn" name="FIRSTNAME" type="text" autocomplete="given-name" required>
+          <label for="em">Votre email</label><input id="em" name="EMAIL" type="email" autocomplete="email" required>
+          <button class="btn" type="submit">Je veux le guide</button>
+        </form>
+      </div>
+      <div class="ok">
+        <h3>C'est parti 🌸</h3>
+        <p class="small" style="margin:0 0 14px">Votre guide est prêt. Téléchargez-le, puis faites votre photo du jour 1 demain matin, au réveil.</p>
+        <a class="btn" href="/tunnel/le-visage-degonfle-fuyuka.pdf" download>Télécharger le guide (PDF)</a>
+        <a class="btn alt" href="/ebook/" style="margin-top:10px">Voir les 5 rituels complets</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="k">Dans le guide</div>
+    <h2>Un seul rituel, mais complet</h2>
+    <ul class="list">
+      <li><b>Pourquoi le visage gonfle la nuit</b>, expliqué simplement : la position allongée, le sel, les nuits courtes.</li>
+      <li><b>Les 6 gestes illustrés</b>, dans le bon ordre : d'abord ouvrir le chemin, puis drainer.</li>
+      <li><b>Les 6 réflexes</b> qui empêchent le gonflement de revenir.</li>
+      <li><b>Une grille de 7 jours</b> pour suivre vos progrès, avec votre photo avant / après.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="card rose">
+      <div class="k" style="margin-bottom:6px">Notre façon de faire</div>
+      <h3>La science, sans les promesses</h3>
+      <p style="margin:0">Chaque conseil est relié à ce que disent les études, avec une étiquette : <span class="badge b-s">Solide</span><span class="badge b-p">Prometteur</span><span class="badge b-t">Tradition</span>. Pas de « résultats miracles », juste des gestes qui font du bien, et la vérité sur ce qu'ils font.</p>
+    </div>
+    <a class="btn sticky" href="#box">Recevoir le guide offert</a>
+  </section>
+</main>
+<footer><div class="wrap">Fuyuka · routine glow up japonaise<br><a href="/">L'appli</a> · Ce guide parle de bien-être, pas de soin médical.</div></footer>
+<script>
+document.getElementById("f").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target); fd.append("email_address_check",""); fd.append("locale","fr");
+  const b=e.target.querySelector("button"); b.disabled=true; b.textContent="Un instant…";
+  try{ if(FY.FORM_URL) await fetch(FY.FORM_URL,{method:"POST",body:fd,mode:"no-cors"}); }catch(err){}
+  try{ localStorage.setItem("fy-lead","1"); }catch(err){}
+  document.getElementById("box").classList.add("sent");
+});
+</script>
+</body>
+</html>
